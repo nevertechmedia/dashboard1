@@ -41,3 +41,27 @@ is ignored by Git.
 ```bash
 python -m unittest discover -s tests
 ```
+
+## C command-line client
+
+The C client uses the Flask API for generation and saved-prompt management.
+Build it with a C compiler plus libcurl and json-c development headers:
+
+```bash
+make -C c-client
+```
+
+Start the Flask app first, then use:
+
+```bash
+./c-client/prompt-cli generate "Brainstorm a prompt for a product update"
+./c-client/prompt-cli list
+./c-client/prompt-cli save
+./c-client/prompt-cli copy 1
+./c-client/prompt-cli delete 1
+```
+
+`save` asks for prompt fields and accepts multiline content terminated by a line
+containing only `.`. `copy` uses a system clipboard utility (`wl-copy`, `xclip`,
+`xsel`, or `pbcopy`); if none is available, it prints the prompt instead. Set
+`PROMPT_API_URL` or pass `--url` to connect to a different Flask server.
