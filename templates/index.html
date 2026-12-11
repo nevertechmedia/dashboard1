@@ -3,12 +3,62 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard</title>
+    <title>Prompt Desk</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
   </head>
   <body>
-    <main>
-      <h1>Flask app is running</h1>
-      <p>Your dashboard is ready to build.</p>
+    <main class="shell">
+      <header class="page-header">
+        <p class="eyebrow">PROMPT WORKSPACE</p>
+        <h1>Prompt Desk</h1>
+        <p class="intro">Turn an idea into a reusable prompt, or brainstorm a few directions.</p>
+      </header>
+
+      <section class="panel" aria-labelledby="composer-heading">
+        <h2 id="composer-heading">What are you working on?</h2>
+        <form id="prompt-form">
+          <label for="message">Describe your goal or prompt idea</label>
+          <textarea
+            id="message"
+            name="message"
+            maxlength="8000"
+            placeholder="For example: Brainstorm prompts for a weekly product update for a non-technical audience."
+            required
+            rows="5"
+          ></textarea>
+          <div class="form-footer">
+            <span id="char-count">0 / 8,000</span>
+            <button id="submit-button" type="submit">Generate prompts</button>
+          </div>
+        </form>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="starter-section" aria-labelledby="starter-heading">
+        <div class="results-header">
+          <div>
+            <p class="eyebrow">GET STARTED</p>
+            <h2 id="starter-heading">Sample prompts</h2>
+          </div>
+        </div>
+        <div id="sample-list" class="sample-list"></div>
+        <p id="sample-status" class="save-note" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="results" class="results" aria-labelledby="results-heading" hidden>
+        <div class="results-header">
+          <div>
+            <p class="eyebrow">COPILOT RESPONSE</p>
+            <h2 id="results-heading">Your prompts</h2>
+          </div>
+          <button id="new-session" class="secondary-button" type="button">Start over</button>
+        </div>
+        <p id="response-message" class="response-message"></p>
+        <div id="questions" class="questions" hidden></div>
+        <div id="prompt-list" class="prompt-list"></div>
+        <p class="save-note">Prompts are not saved yet. Copy any prompt you want to keep.</p>
+      </section>
     </main>
   </body>
 </html>

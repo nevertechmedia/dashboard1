@@ -4,7 +4,9 @@ A minimal Flask web app scaffold.
 
 The provider-neutral AI master prompt is in `prompts/master_prompt.txt`. It specifies
 a JSON response contract for brainstorming and refining prompts. The scaffold does
-not yet connect to an AI provider or database.
+not yet connect to a database.
+Original starter prompts for common writing, research, learning, marketing, and
+productivity tasks are in `static/sample_prompts.json`.
 
 ## Run locally
 
@@ -12,10 +14,23 @@ not yet connect to an AI provider or database.
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+```
+
+Sign in to GitHub Copilot on the host using a supported Copilot CLI or GitHub CLI
+authentication method, then start the app:
+
+```bash
 flask --app app run --debug
 ```
 
 Open <http://127.0.0.1:5000/>.
+
+The app sends prompt requests to the Copilot SDK using the host's signed-in account.
+Copilot Free has limited usage; requests count against the account's plan allowance.
+This scaffold uses one shared server-side account and has no user authentication or
+rate limiting, so add those before exposing it publicly.
+Runtime state is stored in `~/.cache/dashboard1/copilot`; set `COPILOT_RUNTIME_DIR`
+to use a different local directory.
 
 ## Run tests
 

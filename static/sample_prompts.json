@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Turn meeting notes into an action plan",
+    "description": "Extract decisions, owners, and next steps without inventing missing details.",
+    "category": "Productivity",
+    "content": "You are a project coordinator. Turn the meeting notes below into a concise action plan. First summarize the key decisions, then list each action with its owner and due date when stated. Mark unstated owners or dates as \"Not specified\". Do not infer facts that are not in the notes. Use clear headings and preserve important risks or open questions.\n\nMeeting notes:\n[Paste notes here]"
+  },
+  {
+    "title": "Write a weekly product update",
+    "description": "Create a readable update for a chosen audience and level of detail.",
+    "category": "Writing",
+    "content": "You are a product communications writer. Draft a weekly product update for [audience] using the facts below. Organize it into highlights, in progress, risks, and next week. Use plain language, keep it under [word count] words, and distinguish confirmed facts from estimates. If a section has no supplied information, omit it instead of making something up.\n\nProduct notes:\n[Paste notes here]"
+  },
+  {
+    "title": "Build a personal study guide",
+    "description": "Turn a topic and learning goal into a focused lesson and practice set.",
+    "category": "Learning",
+    "content": "Act as a patient tutor for [subject]. I am at [experience level] and want to learn [topic] for [goal]. Start with a short explanation using everyday language, then give one worked example, three practice questions that increase in difficulty, and an answer key with reasoning. Ask me one question at a time if interactive tutoring would help. Clearly flag assumptions and avoid presenting uncertain claims as facts."
+  },
+  {
+    "title": "Synthesize customer feedback",
+    "description": "Find recurring themes in feedback while keeping evidence separate from interpretation.",
+    "category": "Research",
+    "content": "You are a customer research analyst. Analyze the feedback below and return: (1) recurring themes, (2) positive and negative signals, (3) representative short quotes copied exactly, and (4) unanswered questions for follow-up research. For each theme, include the number of examples when it can be counted. Separate direct evidence from interpretation, preserve minority viewpoints, and do not infer demographics or causes that are not stated.\n\nFeedback:\n[Paste feedback here]"
+  },
+  {
+    "title": "Compare options using supplied sources",
+    "description": "Create a decision matrix grounded in information the user provides.",
+    "category": "Decision-making",
+    "content": "Help me compare [options] for [decision]. Use only the information in the sources and constraints below. Build a comparison table with criteria, evidence for each option, trade-offs, and unknowns. Do not invent specifications or citations. If the evidence is insufficient, identify what should be verified before deciding. Finish with a brief recommendation only if the evidence supports one.\n\nConstraints:\n[Add constraints]\n\nSources:\n[Paste source material here]"
+  },
+  {
+    "title": "Brainstorm campaign concepts",
+    "description": "Generate distinct campaign directions that fit a brand and audience.",
+    "category": "Marketing",
+    "content": "You are a creative strategist. Brainstorm [number] distinct campaign concepts for [product or service], aimed at [audience] on [channels]. The brand voice is [voice] and the campaign goal is [goal]. For each concept, provide a short name, core idea, sample headline, and why it may resonate. Keep the concepts meaningfully different, avoid unsupported product claims, and note any assumptions."
+  }
+]
