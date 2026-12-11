@@ -9,9 +9,12 @@ const questions = document.querySelector("#questions");
 const promptList = document.querySelector("#prompt-list");
 const sampleList = document.querySelector("#sample-list");
 const sampleStatus = document.querySelector("#sample-status");
+const savedList = document.querySelector("#saved-list");
+const savedStatus = document.querySelector("#saved-status");
 const conversationHistory = [];
 
 loadSamples();
+loadSavedPrompts();
 
 input.addEventListener("input", () => {
   charCount.textContent = `${input.value.length.toLocaleString()} / 8,000`;
@@ -29,7 +32,7 @@ form.addEventListener("submit", async (event) => {
   statusMessage.textContent = "Generating prompts…";
 
   try {
-    const response = await fetch("/api/prompts", {
+    const response = await fetch("/api/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ message, history: conversationHistory }),
@@ -126,6 +129,32 @@ function renderSamples(samples) {
   }
 }
 
+async function loadSavedPrompts() {
+  try {
+    const response = await fetch("/api/prompts");
+    const result = await response.json();
+    if (!response.ok) {
+      throw new Error(result.error || "Saved prompts could not be loaded.");
+    }
+    renderSavedPrompts(result.prompts);
+  } catch (error) {
+    savedStatus.textContent = error.message;
+  }
+}
+
+function renderSavedPrompts(prompts) {
+  savedList.replaceChildren();
+  if (prompts.length === 0) {
+    savedStatus.textContent = "Your prompt library is empty. Save a generated prompt to keep it here.";
+    return;
+  }
+
+  savedStatus.textContent = `${prompts.length} saved prompt${prompts.length === 1 ? "" : "s"}.`;
+  for (const prompt of prompts) {
+    savedList.append(createPromptCard(prompt, true));
+  }
+}
+
 function renderResult(result) {
   results.hidden = false;
   responseMessage.textContent = result.message;
@@ -148,37 +177,102 @@ function renderResult(result) {
   }
 
   for (const prompt of result.prompts) {
-    const card = document.createElement("article");
-    card.className = "prompt-card";
+    promptList.append(createPromptCard(prompt, false));
+  }
+}
 
-    const title = document.createElement("h3");
-    title.textContent = prompt.title;
-    const description = document.createElement("p");
-    description.className = "prompt-description";
-    description.textContent = prompt.description;
-    const category = document.createElement("p");
-    category.className = "category";
-    category.textContent = prompt.category;
-    const content = document.createElement("pre");
-    content.className = "prompt-content";
-    content.textContent = prompt.content;
-    const tags = document.createElement("p");
-    tags.className = "tags";
-    tags.textContent = prompt.tags.map((tag) => `#${tag}`).join(" ");
-    const copyButton = document.createElement("button");
-    copyButton.className = "secondary-button";
-    copyButton.type = "button";
-    copyButton.textContent = "Copy prompt";
-    copyButton.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(prompt.content);
-        statusMessage.textContent = "Prompt copied.";
-      } catch {
-        statusMessage.textContent = "Clipboard access is unavailable in this browser.";
-      }
+function createPromptCard(prompt, saved) {
+  const card = document.createElement("article");
+  card.className = "prompt-card";
+
+  const title = document.createElement("h3");
+  title.textContent = prompt.title;
+  const description = document.createElement("p");
+  description.className = "prompt-description";
+  description.textContent = prompt.description;
+  const category = document.createElement("p");
+  category.className = "category";
+  category.textContent = prompt.category;
+  const content = document.createElement("pre");
+  content.className = "prompt-content";
+  content.textContent = prompt.content;
+  const tags = document.createElement("p");
+  tags.className = "tags";
+  tags.textContent = prompt.tags.map((tag) => `#${tag}`).join(" ");
+  const actions = document.createElement("div");
+  actions.className = "sample-actions";
+
+  const copyButton = document.createElement("button");
+  copyButton.className = "secondary-button";
+  copyButton.type = "button";
+  copyButton.textContent = "Copy prompt";
+  copyButton.addEventListener("click", () => {
+    copyPrompt(prompt.content, saved ? savedStatus : statusMessage);
+  });
+  actions.append(copyButton);
+
+  if (saved) {
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "text-button";
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+    deleteButton.addEventListener("click", () => deletePrompt(prompt));
+    actions.append(deleteButton);
+  } else {
+    const saveButton = document.createElement("button");
+    saveButton.className = "secondary-button";
+    saveButton.type = "button";
+    saveButton.textContent = "Save to library";
+    saveButton.addEventListener("click", () => savePrompt(prompt, saveButton));
+    actions.append(saveButton);
+  }
+
+  card.append(title, description, category, content, tags, actions);
+  return card;
+}
+
+async function copyPrompt(content, target) {
+  try {
+    await navigator.clipboard.writeText(content);
+    target.textContent = "Prompt copied.";
+  } catch {
+    target.textContent = "Clipboard access is unavailable in this browser.";
+  }
+}
+
+async function savePrompt(prompt, button) {
+  button.disabled = true;
+  try {
+    const response = await fetch("/api/prompts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(prompt),
     });
+    const result = await response.json();
+    if (!response.ok) {
+      throw new Error(result.error || "Prompt could not be saved.");
+    }
+    button.textContent = "Saved";
+    statusMessage.textContent = `"${prompt.title}" saved to your library.`;
+    await loadSavedPrompts();
+  } catch (error) {
+    statusMessage.textContent = error.message;
+    button.disabled = false;
+  }
+}
 
-    card.append(title, description, category, content, tags, copyButton);
-    promptList.append(card);
+async function deletePrompt(prompt) {
+  if (!window.confirm(`Delete "${prompt.title}" from your library?`)) {
+    return;
+  }
+  try {
+    const response = await fetch(`/api/prompts/${prompt.id}`, { method: "DELETE" });
+    if (!response.ok) {
+      const result = await response.json();
+      throw new Error(result.error || "Prompt could not be deleted.");
+    }
+    await loadSavedPrompts();
+  } catch (error) {
+    savedStatus.textContent = error.message;
   }
 }

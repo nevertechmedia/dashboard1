@@ -4,7 +4,7 @@ A minimal Flask web app scaffold.
 
 The provider-neutral AI master prompt is in `prompts/master_prompt.txt`. It specifies
 a JSON response contract for brainstorming and refining prompts. The scaffold does
-not yet connect to a database.
+not yet connect to an external database.
 Original starter prompts for common writing, research, learning, marketing, and
 productivity tasks are in `static/sample_prompts.json`.
 
@@ -31,6 +31,10 @@ This scaffold uses one shared server-side account and has no user authentication
 rate limiting, so add those before exposing it publicly.
 Runtime state is stored in `~/.cache/dashboard1/copilot`; set `COPILOT_RUNTIME_DIR`
 to use a different local directory.
+
+Saved prompts are stored locally in SQLite at `instance/prompts.sqlite3`. Set
+`PROMPT_DB_PATH` to use a different file. The database is created on first use and
+is ignored by Git.
 
 ## Run tests
 
