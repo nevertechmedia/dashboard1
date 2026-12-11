@@ -2,6 +2,10 @@
 
 A minimal Flask web app scaffold.
 
+The provider-neutral AI master prompt is in `prompts/master_prompt.txt`. It specifies
+a JSON response contract for brainstorming and refining prompts. The scaffold does
+not yet connect to an AI provider or database.
+
 ## Run locally
 
 ```bash
