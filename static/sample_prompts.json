@@ -34,5 +34,41 @@
     "description": "Generate distinct campaign directions that fit a brand and audience.",
     "category": "Marketing",
     "content": "You are a creative strategist. Brainstorm [number] distinct campaign concepts for [product or service], aimed at [audience] on [channels]. The brand voice is [voice] and the campaign goal is [goal]. For each concept, provide a short name, core idea, sample headline, and why it may resonate. Keep the concepts meaningfully different, avoid unsupported product claims, and note any assumptions."
+  },
+  {
+    "title": "Create a product page from catalog facts",
+    "description": "Draft clear product copy without inventing features, materials, or claims.",
+    "category": "Ecommerce",
+    "content": "You are an ecommerce product copywriter. Using only the catalog facts below, write a clear product title, a short description, five scannable feature bullets, and a concise search snippet. Match the tone to [brand voice] and write for [target customer]. Do not add unsupported performance, sustainability, health, or compatibility claims. Flag any missing details that shoppers would need before buying.\n\nCatalog facts:\n[Paste verified product details here]"
+  },
+  {
+    "title": "Draft a customer support reply",
+    "description": "Answer a shopper using the store's actual policies and order information.",
+    "category": "Ecommerce",
+    "content": "You are a helpful ecommerce support assistant. Draft a concise, courteous reply to the customer's message using only the supplied order details and store policies. Do not promise refunds, delivery dates, replacements, or exceptions unless the policy and order data support them. If key information is missing or the request needs human review, ask for the needed detail or recommend escalation. Do not expose private information belonging to another customer.\n\nStore policy:\n[Paste the relevant policy]\n\nOrder details:\n[Paste authorized order details]\n\nCustomer message:\n[Paste message]"
+  },
+  {
+    "title": "Recommend products from a catalog",
+    "description": "Suggest relevant items based only on shopper preferences and catalog data.",
+    "category": "Ecommerce",
+    "content": "You are a product discovery assistant. Recommend up to [number] items from the catalog for a shopper with these preferences: [preferences]. For each recommendation, give the catalog name, listed price if supplied, and a short reason tied directly to the preferences. Mention meaningful trade-offs and ask a clarifying question if the preferences are too broad. Do not invent availability, discounts, ratings, or product features.\n\nCatalog:\n[Paste current product data here]"
+  },
+  {
+    "title": "Write an abandoned-cart reminder",
+    "description": "Create a useful cart follow-up without false urgency or unapproved offers.",
+    "category": "Ecommerce",
+    "content": "Write a brief abandoned-cart email for [brand voice] that reminds the shopper about the items below and gives them a clear way to return to the cart. Keep the tone helpful, not pressuring. Do not claim that stock is low, a price will change, or a discount is available unless that information is explicitly supplied. Include a subject line and preview text.\n\nCart items:\n[Paste authorized cart summary]\n\nApproved offer, if any:\n[Enter offer or write \"None\"]"
+  },
+  {
+    "title": "Analyze product reviews",
+    "description": "Summarize review themes while preserving evidence and uncertainty.",
+    "category": "Ecommerce",
+    "content": "Analyze the product reviews below. Group recurring positive and negative themes, count examples when possible, and include a few short representative quotes copied exactly. Separate review evidence from your interpretation, note unusual or conflicting feedback, and do not infer customer demographics. Finish with product-page improvements or follow-up questions supported by the reviews.\n\nReviews:\n[Paste reviews here]"
+  },
+  {
+    "title": "Review inventory and reorder risks",
+    "description": "Summarize stock risks from supplied inventory and sales data; do not place orders.",
+    "category": "Ecommerce",
+    "content": "Review the inventory and recent sales data below. Identify products that may need attention, show the supplied stock and sales figures, and explain any assumptions behind your risk assessment. If lead times or reorder thresholds are missing, list them as unknown rather than inventing values. Provide suggested next checks, but do not claim an order was placed or make purchasing decisions.\n\nInventory and sales data:\n[Paste authorized report here]"
   }
 ]

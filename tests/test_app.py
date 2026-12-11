@@ -28,7 +28,7 @@ class PromptApiTests(unittest.TestCase):
     def test_sample_prompts_are_served_as_json(self):
         with self.client.get("/static/sample_prompts.json") as response:
             self.assertEqual(response.status_code, 200)
-            self.assertEqual(len(response.json), 6)
+            self.assertEqual(len(response.json), 12)
             self.assertTrue(all(sample["content"] for sample in response.json))
 
     def test_generate_requires_a_non_empty_message(self):
